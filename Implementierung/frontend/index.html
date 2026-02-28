@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bokerfi - Asset Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Landing View -->
+        <div id="landing-view" class="view hidden landing-container">
+            <div class="landing-content">
+                <h1 class="landing-title">Asset Management<br>System</h1>
+                <p class="landing-subtitle">Powered by <strong>SalPoli IT Solutions</strong></p>
+            </div>
+        </div>
+
+        <!-- Auth View -->
+        <div id="auth-view" class="view hidden">
+            <div class="login-container">
+                <div class="login-card">
+                    <div class="login-header">
+                        <h1>Welcome Back</h1>
+                        <p class="login-subtitle">Sign in to your account</p>
+                    </div>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" required placeholder="name@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" class="form-control" required placeholder="••••••••">
+                        </div>
+                        <button type="submit" class="btn-primary" style="margin-top: 1rem;">Sign In</button>
+                        <div id="login-error" class="error-message hidden">Invalid credentials</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Layout -->
+        <div id="main-layout" class="view hidden">
+            <nav class="sidebar">
+                <div class="brand">
+                    <h2>Asset Management System</h2>
+                </div>
+                <ul class="nav-links" id="sidebar-nav">
+                    <!-- Nav items injected by JS based on role -->
+                </ul>
+                <div class="user-profile">
+                    <span id="user-name">User</span>
+                    <button id="logout-btn" class="btn-text">Logout</button>
+                </div>
+            </nav>
+            <main class="content-area">
+                <header class="top-bar">
+                    <h1 id="page-title">Dashboard</h1>
+                </header>
+                <div id="page-content">
+                    <!-- Dynamic Content -->
+                </div>
+            </main>
+        </div>
+        <!-- Global Modal (Confirmation/Prompt) -->
+        <div id="global-modal-overlay" class="modal-overlay hidden" style="z-index: 9999;">
+            <div id="global-modal-content" class="modal-content" style="max-width: 450px;"></div>
+        </div>
+    </div>
+
+    <script src="js/app.js" defer></script>
+</body>
+
+</html>

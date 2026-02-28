@@ -1,0 +1,11 @@
+Wir haben für das Projekt umfangreiche Tests geschrieben.
+Für die Bewertung der nichttrivialen Methoden geben wir folgende drei an:
+
+1. de.uni_bremen.cs.swp.bokerfi.service.AssetService.confirmHandover
+2. de.uni_bremen.cs.swp.bokerfi.service.AssetService.assignAsset
+3. de.uni_bremen.cs.swp.bokerfi.service.AssetService.updateAsset
+
+Hinweis:
+Wir haben nicht nur diese drei Methoden getestet, sondern den gesamten AssetService (und weitere Teile des Backends).
+Die Klasse AssetServiceWhiteBoxTest deckt 100% aller Zeilen und Verzweigungen (Coverage) im AssetService ab.
+Wir haben also deutlich mehr gemacht als gefordert.

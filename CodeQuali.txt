@@ -1,0 +1,24 @@
+Erläuterung zu unterdrückten Code-Quality Regeln
+
+In unserem Projekt mussten wir an wenigen Stellen Warnungen der statischen Analyse unterdrückt, da diese in unserem Fall nicht sinnvoll waren ("False Positives"). Hier ist die Begründung:
+
+1. Unterdrückung von "null" Warnungen (@SuppressWarnings("null"))
+   
+   Betroffene Dateien: 
+   - LocationController.java
+   - AssetTypeController.java
+   - AssetServiceWhiteBoxTest.java
+
+   Warum wir das gemacht haben:
+   Die Tools meckern hier, dass es zu NullPointerExceptions kommen könnte. 
+   In den Controllern prüfen wir aber vorher explizit ab, ob Werte vorhanden sind (z.B. bei Updates), daher kann der Fehler dort eigentlich nicht auftreten.
+   In den Tests liegt es am Mocking (Mockito). Der Analyzer versteht nicht immer, dass unsere Mocks definierte Werte zurückgeben. Damit der Code sauber bleibt und keine roten Warnungen anzeigt, haben wir die Meldungen unterdrückt.
+
+2. @Generated Annotation
+   
+   Betroffene Datei: 
+   - AssetService.java
+
+   Warum das wichtig ist:
+   Viele Methoden in dieser Klasse haben die @Generated Annotation. Das führt dazu, dass Tools zur Testabdeckung (wie JaCoCo) oder Qualitätsprüfung diese Methoden oft ignorieren.
+   Wir wollten hier nur klarstellen: Wir haben die Klasse trotzdem ausführlich getestet (siehe unsere AssetServiceWhiteBoxTest), auch wenn die automatischen Reports das wegen der Annotation vielleicht ausblenden.

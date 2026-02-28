@@ -1,0 +1,19 @@
+# IDE Files
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# Build Output
+target/
+build/
+node_modules/
+dist/
+test-results/
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

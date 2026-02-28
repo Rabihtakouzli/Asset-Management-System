@@ -1,0 +1,54 @@
+services:
+  mariadb:
+    image: mariadb:latest # MariaDB Datenbank für das Projekt
+    restart: unless-stopped # Container startet automatisch neu, außer man stoppt ihn bewusst
+    environment:
+      MARIADB_ROOT_PASSWORD: eingutes # Root-Passwort der Datenbank (nur lokal / Entwicklung)
+      MARIADB_DATABASE: bokerfi # Name der Projekt-Datenbank
+      MARIADB_USER: bokerfi # Datenbank-Benutzer für die Anwendung
+      MARIADB_PASSWORD: bokerfi # Passwort für den DB-Benutzer
+      TZ: Europe/Berlin # Zeitzone setzen
+    ports:
+      - "3306:3306" # DB-Port nach außen freigeben
+    volumes:
+      - db_data:/var/lib/mysql # Named Volume für einfacheres Reset (docker-compose down -v)
+
+  smtp4dev:
+    image: rnwood/smtp4dev:latest # Fake-Mailserver zum Testen von E-Mails
+    container_name: smtp4dev
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:25:25" # SMTP-Port für das Backend
+      - "127.0.0.1:5000:80" # Web-UI zum Anzeigen der gesendeten Mails
+    volumes:
+      - ./smtp4dev_data:/smtp4dev # Persistente Speicherung der Mails
+
+  backend:
+    build:
+      context: ../
+      dockerfile: Dockerfile
+    restart: always
+    ports:
+      - "8080:8080" # App accessible at http://localhost:8080
+    environment:
+      # Connect to the 'mariadb' service defined above
+      SPRING_DATASOURCE_URL: jdbc:mariadb://mariadb:3306/bokerfi?sessionVariables=FOREIGN_KEY_CHECKS=0
+      SPRING_MAIL_HOST: smtp4dev
+      # Ensure ddl-auto is update for persistence
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      TZ: Europe/Berlin # Zeitzone setzen
+      JAVA_TOOL_OPTIONS: -Duser.timezone=Europe/Berlin # JVM Zeitzone erzwingen
+    depends_on:
+      - mariadb
+      - smtp4dev
+
+  frontend:
+    build:
+      context: ../../../frontend
+      dockerfile: Dockerfile
+    restart: always
+    ports:
+      - "80:80"
+
+volumes:
+  db_data: # Definition des Named Volumes
